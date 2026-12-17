@@ -1,0 +1,5 @@
+# Mounted as my_elasticsearch.yml and merged into elasticsearch.yml by the Bitnami image on start (local only).
+# CORS lets the browser (yard-elasticsearch ReactiveSearch) query ES directly.
+http.cors.enabled: true
+http.cors.allow-origin: "*"
+http.cors.allow-headers: "*,Authorization"

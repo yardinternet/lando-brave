@@ -56,7 +56,8 @@ services:
 events:
   post-start:
     # Some build steps require a running database, so we run these after Lando has started.
-    appserver: composer install && wp acorn package:discover
+    # Fusion has no Acorn.
+    appserver: composer install && if wp cli has-command acorn; then wp acorn package:discover; fi
 
 tooling:
   deploy:

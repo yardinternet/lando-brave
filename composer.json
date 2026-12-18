@@ -1,7 +1,7 @@
 {
     "name": "yard/lando-brave",
     "license": "EUPL-1.2",
-    "description": "Baseline Lando file for Brave projects",
+    "description": "Baseline Lando file for Brave and Fusion projects",
     "type": "package",
     "keywords": [
         "dev"

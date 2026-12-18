@@ -1,4 +1,4 @@
-# Lando file for Brave projects
+# Lando file for Brave and Fusion projects
 
 ## Installation
 
@@ -41,6 +41,17 @@ Create a `.lando.base.yml` file in the root of your project with the following c
 ```
 
 If you have a `provision` directory in your project's root, it is no longer necessary and can be removed.
+
+### Fusion projects
+
+Set the webroot in `.lando.yml`:
+
+```yaml
+config:
+  webroot: htdocs
+```
+
+The package brings the nginx vhost, `php.ini` and `mysql.cnf`, so the project's `storage/provision` and its `vhosts` and `events` overrides can be removed. The database is MySQL 8: coming from an older setup, export the local database first, as the switch starts with an empty one.
 
 ### Remote assets
 

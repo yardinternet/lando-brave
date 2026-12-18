@@ -49,6 +49,25 @@ services:
     scanner:
       timeout: 1000
       retry: 5
+  elasticsearch:
+      type: elasticsearch:9.1.2
+      ssl: true
+      # HTTPS is handled by the Lando proxy; the container itself only serves HTTP on port 80.
+      sslExpose: false
+      portforward: true
+      mem: 1025m
+      # Listen on port 80 like the other services, so the proxy entry needs no port.
+      port: '80'
+      healthcheck: curl -XGET localhost:80
+      overrides:
+          # Start as root so Lando can register the proxy SSL cert
+          # (/scripts/100-proxy-certs only runs as root). Bitnami still
+          # runs Elasticsearch itself as its unprivileged daemon user.
+          user: root
+          environment:
+              ELASTICSEARCH_HTTP_PORT_NUMBER: 80
+          volumes:
+              - ./vendor/yard/lando-brave/provision/elasticsearch/elasticsearch.yml:/opt/bitnami/elasticsearch/config/my_elasticsearch.yml
 
 events:
   post-start:

@@ -32,6 +32,8 @@ proxy:
     - mail.project.lndo.site
   pma:
     - pma.project.lndo.site
+  elasticsearch:
+    - elasticsearch.project.lndo.site
 ```
 
 Create a `.lando.base.yml` file in the root of your project with the following content:

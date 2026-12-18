@@ -50,6 +50,17 @@ To load missing assets from a remote server you can create a `.lando.env` file i
 LANDO_REMOTE_ASSETS_URL="https://example.com"
 ```
 
+## Xdebug
+
+Xdebug is loaded with `xdebug.mode = off`, which costs next to nothing. Switch the mode without a restart; it lasts until the next rebuild:
+
+```shell
+lando xdebug debug    # or a mode list, e.g. develop,debug
+lando xdebug          # off
+```
+
+`lando xdebug-on` and `lando xdebug-off` are the same as `lando xdebug debug` and `lando xdebug`.
+
 ## About us
 
 [![banner](https://raw.githubusercontent.com/yardinternet/.github/refs/heads/main/profile/assets/small-banner-github.svg)](https://www.yard.nl/werken-bij/)

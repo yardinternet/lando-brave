@@ -3,6 +3,7 @@ recipe: wordpress
 
 config:
   php: '8.5'
+  # Loaded with xdebug.mode off (php.ini); `lando xdebug <mode>` switches it.
   xdebug: true
   via: nginx
   webroot: web
@@ -14,7 +15,6 @@ env_file:
 
 services:
   appserver:
-    xdebug: 'debug'
     composer_version: 2
     overrides:
       volumes:
@@ -24,6 +24,9 @@ services:
         # For PHPStorm, which supports automatic configuration switching
         # for multiple remote servers.
         PHP_IDE_CONFIG: 'serverName=appserver'
+        # Lando exports XDEBUG_MODE, which wins over every ini. Empty, so the
+        # mode comes from the ini files `lando xdebug` writes.
+        XDEBUG_MODE: ''
     config:
       php: ./vendor/yard/lando-brave/provision/php/php.ini
   appserver_nginx:
@@ -62,13 +65,24 @@ tooling:
   git:
     service: appserver
     cmd: /usr/bin/git
+  xdebug:
+    service: appserver
+    description: 'Switch Xdebug without a restart: lando xdebug debug, lando xdebug (off)'
+    user: root
+    cmd: >-
+      bash -c 'echo "xdebug.mode = ${1:-off}" > /usr/local/etc/php/conf.d/zzzz-lando-xdebug.ini
+      && pkill -o -USR2 php-fpm && echo "Xdebug mode: ${1:-off}"' xdebug
   xdebug-on:
     service: appserver
-    description: Enable xdebug for nginx.
-    cmd: docker-php-ext-enable xdebug && pkill -o -USR2 php-fpm && echo "Enabling xdebug"
+    description: Same as lando xdebug debug
     user: root
+    cmd: >-
+      bash -c 'echo "xdebug.mode = debug" > /usr/local/etc/php/conf.d/zzzz-lando-xdebug.ini
+      && pkill -o -USR2 php-fpm && echo "Xdebug mode: debug"'
   xdebug-off:
     service: appserver
-    description: CUSTOM Disable xdebug for nginx.
-    cmd: rm /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini && pkill -o -USR2 php-fpm && echo "Disabling xdebug"
+    description: Same as lando xdebug
     user: root
+    cmd: >-
+      bash -c 'echo "xdebug.mode = off" > /usr/local/etc/php/conf.d/zzzz-lando-xdebug.ini
+      && pkill -o -USR2 php-fpm && echo "Xdebug mode: off"'
